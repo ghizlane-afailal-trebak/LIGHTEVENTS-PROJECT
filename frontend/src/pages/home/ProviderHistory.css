@@ -1,0 +1,190 @@
+/* ProviderHistory.css */
+
+.provider-history-container {
+    padding: 2rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .history-header {
+    margin-bottom: 2rem;
+  }
+  
+  .history-header h2 {
+    color: #2c3e50;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 1.5rem;
+  }
+  
+  .history-header p {
+    color: #666;
+    margin: 0.5rem 0 0 0;
+    font-size: 0.9rem;
+  }
+  
+  .loading-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    color: #666;
+  }
+  
+  .spinner {
+    animation: spin 1s linear infinite;
+  }
+  
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  
+  .error-message {
+    color: #f44336;
+    padding: 1rem;
+    background-color: rgba(244, 67, 54, 0.1);
+    border-radius: 4px;
+    margin: 1rem 0;
+  }
+  
+  .no-results {
+    text-align: center;
+    padding: 2rem;
+    color: #666;
+    font-style: italic;
+  }
+  
+  .services-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  
+  .service-card {
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 1.5rem;
+    background: #f9f9f9;
+  }
+  
+  .service-header h3 {
+    margin: 0 0 0.5rem 0;
+    color: #2c3e50;
+  }
+  
+  .service-description {
+    color: #666;
+    margin: 0 0 1rem 0;
+  }
+  
+  .bookings-section,
+  .reviews-section {
+    margin-top: 1.5rem;
+  }
+  
+  .bookings-section h4,
+  .reviews-section h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 1rem 0;
+    color: #2c3e50;
+    font-size: 1.1rem;
+  }
+  
+  .bookings-list,
+  .reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .booking-item,
+  .review-item {
+    background: white;
+    padding: 1rem;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+  
+  .booking-item p {
+    margin: 0.3rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .status {
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: capitalize;
+  }
+  
+  .status.confirmed {
+    background-color: rgba(76, 175, 80, 0.1);
+    color: #4caf50;
+  }
+  
+  .status.pending {
+    background-color: rgba(255, 152, 0, 0.1);
+    color: #ff9800;
+  }
+  
+  .status.canceled {
+    background-color: rgba(244, 67, 54, 0.1);
+    color: #f44336;
+  }
+  
+  .review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+  
+  .rating {
+    display: flex;
+    gap: 2px;
+  }
+  
+  .rating .filled {
+    color: #ffc107;
+  }
+  
+  .rating .empty {
+    color: #e0e0e0;
+  }
+  
+  .comment {
+    color: #333;
+    margin: 0.5rem 0 0 0;
+    padding-left: 1.5rem;
+    font-style: italic;
+  }
+  
+  .no-data {
+    color: #666;
+    font-style: italic;
+    padding: 0.5rem;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .provider-history-container {
+      padding: 1rem;
+    }
+    
+    .review-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+  }

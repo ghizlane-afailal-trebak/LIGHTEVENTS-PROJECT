@@ -1,0 +1,206 @@
+/* Variables de couleur */
+
+
+/* Reset et styles de base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--beige);
+    color: var(--noir);
+}
+
+
+
+/* Barre latérale (navbar) */
+.sidebar {
+    width: 250px;
+    background-color: var(--noir);
+    color: var(--blanc);
+    padding: 2.5rem 1rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 100;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar.closed {
+    width: 70px;
+}
+
+/* Contenu principal */
+.dashboard-content {
+    flex: 1;
+    margin-left: 250px; /* Même largeur que la sidebar */
+    padding: 2rem;
+    min-height: 100vh;
+    transition: margin-left 0.3s ease;
+}
+
+.sidebar.closed + .dashboard-content {
+    margin-left: 70px;
+}
+
+/* Conteneur des services */
+.services-container {
+    max-width: 1000px;
+   height: auto;
+    margin: 0 auto;
+    padding-top: 1rem;
+   
+}
+
+/* Header des services */
+.services-header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 2rem;
+    
+}
+
+/* Tableau des services */
+.services-table-container {
+    background-color: var(--blanc);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+   
+}
+
+.services-table {
+    width: 100%;
+    border-collapse: collapse;
+  
+}
+
+.services-table th {
+    background-color: var(--marron);
+    color: var(--blanc);
+    padding: 1rem;
+    text-align: left;
+}
+
+.services-table td {
+    padding: 1rem;
+    border-bottom: 1px solid #eee;
+}
+
+.services-table tr:last-child td {
+    border-bottom: none;
+}
+
+.services-table tr:hover td {
+    background-color: #f9f9f9;
+}
+
+/* Styles restants inchangés */
+.add-service-btn {
+    background-color: var(--orange);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.add-service-btn:hover {
+    background-color: var(--orange-clair);
+    transform: translateY(-2px);
+}
+
+.status-badge {
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.status-badge.active {
+    background-color: #e3f7e8;
+    color: #2e7d32;
+}
+
+.status-badge.inactive {
+    background-color: #ffebee;
+    color: #c62828;
+}
+
+.actions-cell {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.toggle-btn, .view-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.9rem;
+}
+
+.toggle-btn {
+    background-color: #f0f0f0;
+    color: var(--noir);
+}
+
+.toggle-btn:hover {
+    background-color: #e0e0e0;
+}
+
+.view-btn {
+    background-color: var(--marron-clair);
+    color: white;
+}
+
+.view-btn:hover {
+    background-color: var(--marron);
+}
+
+.no-services {
+    text-align: center;
+    padding: 2rem;
+    color: var(--marron-clair);
+}
+
+.capitalize {
+    text-transform: capitalize;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+        width: 250px;
+    }
+
+    .dashboard-content {
+        margin-left: 0 !important;
+        padding: 1rem;
+    }
+
+    .services-header {
+        justify-content: center;
+    }
+
+    .actions-cell {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}

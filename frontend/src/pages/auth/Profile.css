@@ -1,0 +1,41 @@
+/* Profile.css */
+.profile-container {
+    background: rgba(255, 249, 240, 0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(58, 46, 38, 0.15);
+    padding: 80px;
+    width: 100%;
+    max-width: 800px;
+    margin: 2rem auto;
+    border: 1px solid rgba(212, 185, 150, 0.3);
+  }
+  
+  .profile-container h1 {
+    color: #3A2E26;
+    margin-bottom: 40px;
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    position: relative;
+  }
+  
+  .profile-container h1::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #C77966, #d4c2a1);
+    border-radius: 4px;
+  }
+  
+  .profile-container p {
+    color: #3A2E26;
+    font-size: 18px;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #D4B996;
+  }

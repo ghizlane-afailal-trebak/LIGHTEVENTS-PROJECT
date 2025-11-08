@@ -1,0 +1,165 @@
+/* PrestataireList.css */
+
+.prestataire-list-container {
+    padding: 1.5rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  }
+  
+  .table-header {
+    margin-bottom: 1.5rem;
+  }
+  
+  .table-header h2 {
+    color: #2c3e50;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 1.4rem;
+  }
+  
+  .table-header p {
+    color: #666;
+    margin: 0.5rem 0 0 0;
+    font-size: 0.9rem;
+  }
+  
+  .table-responsive {
+    overflow-x: auto;
+  }
+  
+  .prestataire-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  
+  .prestataire-table th,
+  .prestataire-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .prestataire-table th {
+    background-color: #f8f9fa;
+    color: #343a40;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+  }
+  
+  .prestataire-table tr:hover {
+    background-color: rgba(0, 0, 0, 0.02);
+  }
+  
+  .status-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: capitalize;
+  }
+  
+  .status-badge.active {
+    background-color: rgba(76, 175, 80, 0.1);
+    color: #4caf50;
+  }
+  
+  .status-badge.inactive,
+  .status-badge.suspended {
+    background-color: rgba(244, 67, 54, 0.1);
+    color: #f44336;
+  }
+  
+  .action-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  
+  .btn-remove,
+  .btn-history {
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s;
+  }
+  
+  .btn-remove {
+    background-color: rgba(244, 67, 54, 0.1);
+    color: #f44336;
+  }
+  
+  .btn-remove:hover {
+    background-color: rgba(244, 67, 54, 0.2);
+  }
+  
+  .btn-history {
+    background-color: rgba(74, 111, 165, 0.1);
+    color: #4a6fa5;
+  }
+  
+  .btn-history:hover {
+    background-color: rgba(74, 111, 165, 0.2);
+  }
+  
+  .no-results {
+    text-align: center;
+    padding: 1rem;
+    color: #666;
+    font-style: italic;
+  }
+  
+  .loading-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    color: #666;
+  }
+  
+  .spinner {
+    animation: spin 1s linear infinite;
+  }
+  
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  
+  .error-message {
+    color: #f44336;
+    padding: 1rem;
+    background-color: rgba(244, 67, 54, 0.1);
+    border-radius: 4px;
+    margin: 1rem 0;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .action-buttons {
+      flex-direction: column;
+      gap: 5px;
+    }
+    
+    .btn-remove,
+    .btn-history {
+      width: 100%;
+      justify-content: center;
+    }
+    
+    .prestataire-table th,
+    .prestataire-table td {
+      padding: 8px 10px;
+    }
+  }

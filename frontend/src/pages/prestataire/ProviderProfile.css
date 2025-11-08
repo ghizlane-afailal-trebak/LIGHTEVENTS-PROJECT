@@ -1,0 +1,154 @@
+/* Profile Page Specific Styles */
+.profile-container {
+    max-width: 800px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 1rem;
+  }
+  
+  .profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+  
+  .profile-card {
+    background-color: var(--blanc);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    padding: 2rem;
+  }
+  
+  .profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .info-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  
+  .info-icon {
+    font-size: 1.5rem;
+    color: var(--orange);
+    min-width: 30px;
+  }
+  
+  .info-label {
+    font-weight: 600;
+    color: var(--marron);
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  
+  .info-value {
+    color: var(--noir);
+  }
+  
+  /* Form Styles */
+  .profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .form-group label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    color: var(--marron);
+  }
+  
+  .input-icon {
+    color: var(--orange);
+  }
+  
+  .profile-form input {
+    padding: 0.75rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+  }
+  
+  .profile-form input:focus {
+    border-color: var(--orange);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(255, 140, 66, 0.2);
+  }
+  
+  .form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  
+  /* Button Styles */
+  .edit-btn, .save-btn, .cancel-btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+  }
+  
+  .edit-btn {
+    background-color: var(--orange);
+    color: white;
+  }
+  
+  .edit-btn:hover {
+    background-color: var(--orange-clair);
+    transform: translateY(-2px);
+  }
+  
+  .save-btn {
+    background-color: var(--marron);
+    color: white;
+  }
+  
+  .save-btn:hover {
+    background-color: var(--marron-clair);
+  }
+  
+  .cancel-btn {
+    background-color: #f0f0f0;
+    color: var(--noir);
+  }
+  
+  .cancel-btn:hover {
+    background-color: #e0e0e0;
+  }
+  
+  /* Message Styles */
+  .message {
+    padding: 1rem;
+    border-radius: 5px;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+  
+  .message.success {
+    background-color: #e3f7e8;
+    color: #2e7d32;
+  }
+  
+  .message.error {
+    background-color: #ffebee;
+    color: #c62828;
+  }

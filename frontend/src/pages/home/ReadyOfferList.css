@@ -1,0 +1,141 @@
+.dashboard-containerr {
+    padding: 2rem;
+    background: #f8f9fc;
+    min-height: 90vh;
+}
+
+.offer-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2rem;
+}
+
+.offer-card {
+    background: linear-gradient(145deg, #ffffff, #f0f0f0);
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.06);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.offer-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+}
+
+.offer-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+.offer-card p {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.5;
+}
+
+.offer-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 1rem 0;
+    transition: transform 0.3s ease;
+}
+
+.offer-card:hover .offer-img {
+    transform: scale(1.03);
+}
+
+.service-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 1rem 0;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.service-list li::before {
+    content: '✔ ';
+    color: #28a745;
+    margin-right: 5px;
+}
+
+.price-tag {
+    margin: 0.5rem 0;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.price-original {
+    text-decoration: line-through;
+    color: #888;
+}
+
+.price-discount {
+    color: #e67e22;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.action-buttons button {
+    flex: 1 1 auto;
+    padding: 0.6rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.action-buttons button:hover {
+    transform: scale(1.05);
+}
+
+.delete-btn {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.edit-btn {
+    background-color: #3498db;
+    color: white;
+}
+
+.view-btn {
+    background-color: #2ecc71;
+    color: white;
+}
+
+.reserve-btn {
+    background-color: #f39c12;
+    color: white;
+    font-size: 1rem;
+    margin-top: 1rem;
+    width: 100%;
+    border-radius: 10px;
+    padding: 0.8rem;
+    transition: all 0.3s ease;
+}
+
+.reserve-btn:hover {
+    background-color: #d68910;
+    transform: scale(1.03);
+    box-shadow: 0 4px 12px rgba(243, 156, 18, 0.3);
+}
+
+.no-offers {
+    text-align: center;
+    color: #999;
+    font-style: italic;
+    margin-top: 2rem;
+}

@@ -1,0 +1,170 @@
+/* Styles pour le footer */
+.footer {
+    position: relative;
+    background-color: #371909    ; /* Fond noir pour simuler l'espace */
+    color: white;
+    padding: 2rem 1rem;
+    overflow: hidden; /* Cache les étoiles qui dépassent */
+  }
+  
+  /* Animation des étoiles */
+  @keyframes moveStars {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-100%);
+    }
+  }
+  
+  .footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 200%; /* Double hauteur pour l'effet de défilement */
+    background: radial-gradient(
+        circle at 20% 20%,
+        rgba(53, 20, 201, 0.1) 1px,
+        transparent 1px
+      ),
+      radial-gradient(
+        circle at 80% 80%,
+        rgba(255, 255, 255, 0.1) 1px,
+        transparent 1px
+      );
+    background-size: 50px 50px; /* Taille des étoiles */
+    animation: moveStars 20s linear infinite; /* Animation des étoiles */
+    z-index: 0; /* Place les étoiles en arrière-plan */
+  }
+  
+  .footer-content {
+    position: relative;
+    z-index: 1; /* Place le contenu au-dessus des étoiles */
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  /* Titre principal */
+  .footer-content h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem; /* Espace sous le titre */
+    text-align: center; /* Centrer le titre */
+  }
+  
+  /* Conteneur pour les sections alignées horizontalement */
+  .footer-sections-container {
+    display: flex;
+    justify-content: space-between; /* Espacement égal entre les sections */
+    flex-wrap: wrap; /* Permet le retour à la ligne sur les petits écrans */
+    margin-bottom: 2rem; /* Espace sous les sections */
+  }
+  
+  /* Styles pour chaque section */
+  .footer-section {
+    flex: 1; /* Chaque section prend une part égale de l'espace */
+    min-width: 200px; /* Largeur minimale pour éviter le sur-compression */
+    margin: 0 1rem; /* Espace entre les sections */
+    text-align: center; /* Centrer le texte */
+  }
+  
+  .footer-section h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .footer-section p {
+    font-size: 1rem;
+    color: #ccc;
+  }
+  
+/* Conteneur pour les colonnes alignées horizontalement */
+.footer-columns-container {
+    display: flex;
+    justify-content: space-between; /* Espacement égal entre les colonnes */
+    flex-wrap: wrap; /* Permet le retour à la ligne sur les petits écrans */
+    margin-bottom: 2rem; /* Espace sous les colonnes */
+  }
+  
+  /* Styles pour chaque colonne */
+  .footer-column {
+    flex: 1; /* Chaque colonne prend une part égale de l'espace */
+    min-width: 150px; /* Largeur minimale pour éviter le sur-compression */
+    margin: 0 1rem; /* Espace entre les colonnes */
+  }
+  
+  .footer-column h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+  
+  .footer-column ul {
+    list-style: none;
+    background-color: #18060200;
+    padding: 0;
+  }
+  
+  .footer-column ul li {
+    margin-bottom: 0.5rem;
+    color: #ccc;
+    background-color: #18060200;
+    border-bottom: 0px solid #eee;
+    cursor: pointer;
+  }
+  
+  .footer-column ul li:hover {
+    color: white;
+  }
+  
+  .newsletter input {
+    padding: 0.5rem;
+    border: none;
+    border-radius: 4px;
+    margin-right: 0.5rem;
+  }
+  
+  .newsletter button {
+    padding: 0.5rem 1rem;
+    background-color: #ff7e5f;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    cursor: pointer;
+  }
+  
+  .newsletter button:hover {
+    background-color: #feb47b;
+  }
+  
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 1rem;
+    border-top: 1px solid #555;
+    position: relative;
+    z-index: 1; /* Place la section du bas au-dessus des étoiles */
+  }
+  
+  .footer-links {
+  
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+    background-color: #18060200;
+  }
+  
+  .footer-links li {
+    border-bottom: 0px solid #eee;
+
+    cursor: pointer;
+    color: #ccc;
+    background-color: #18060200;
+  }
+  
+  .footer-links li:hover {
+    color: white;
+  }

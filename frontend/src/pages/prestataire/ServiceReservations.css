@@ -1,0 +1,123 @@
+/* ReservationPage.css */
+
+/* Variables de couleur */
+
+  /* Structure principale */
+  .reservation-container {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--beige);
+  }
+  
+  /* Barre latérale */
+  .sidebar {
+    width: 250px;
+    background-color: var(--noir);
+    color: var(--blanc);
+    padding: 2rem 1rem;
+    position: fixed;
+    height: 100vh;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Contenu principal */
+  .reservation-content {
+    flex: 1;
+    margin-left: 50px;
+    padding: 1rem;
+  }
+  
+  /* Titre */
+  .reservation-title {
+    color: var(--marron);
+    margin-bottom: 2rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--orange);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  /* Tableau des réservations */
+  .reservation-table-container {
+    background-color: var(--blanc);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  
+  .reservation-table {
+    width: 1000px;
+    border-collapse: collapse;
+  }
+  
+  .reservation-table th {
+    background-color: var(--marron);
+    color: var(--blanc);
+    padding: 1rem;
+    text-align: left;
+  }
+  
+  .reservation-table td {
+    padding: 1rem;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .reservation-table tr:last-child td {
+    border-bottom: none;
+  }
+  
+  .reservation-table tr:hover td {
+    background-color: #f9f9f9;
+  }
+  
+  /* Statuts */
+  .status-confirmed {
+    background-color: #e3f7e8;
+    color: #2e7d32;
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: inline-block;
+  }
+  
+  .status-pending {
+    background-color: #fff8e1;
+    color: #ff8f00;
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: inline-block;
+  }
+  
+  .status-cancelled {
+    background-color: #ffebee;
+    color: #c62828;
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: inline-block;
+  }
+  
+  /* Message vide */
+  .empty-reservations {
+    text-align: center;
+    padding: 2rem;
+    color: var(--marron-clair);
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .reservation-content {
+      margin-left: 0;
+      padding: 1rem;
+    }
+    
+    .reservation-table {
+      display: block;
+      overflow-x: auto;
+    }
+  }

@@ -1,0 +1,152 @@
+/* ReadyOfferReviews.css */
+
+.ready-offer-reviews {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.reviews-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
+}
+
+.reviews-count {
+    margin-left: auto;
+    font-size: 0.9rem;
+    color: #666;
+    font-weight: normal;
+}
+
+.reviews-loading {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #666;
+    padding: 1rem;
+}
+
+.spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.reviews-error {
+    color: #e74c3c;
+    padding: 1rem;
+    background-color: rgba(231, 76, 60, 0.1);
+    border-radius: 4px;
+}
+
+.no-reviews {
+    text-align: center;
+    padding: 1.5rem;
+    color: #666;
+    font-style: italic;
+    background-color: white;
+    border-radius: 4px;
+}
+
+.reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.review-card {
+    background-color: white;
+    padding: 1.2rem;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.8rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.reviewer-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.user-icon {
+    color: #7f8c8d;
+}
+
+.reviewer-name {
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+.review-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.star {
+    font-size: 0.9rem;
+}
+
+.star.filled {
+    color: #f39c12;
+}
+
+.star.empty {
+    color: #ddd;
+}
+
+.rating-text {
+    margin-left: 0.3rem;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.review-comment {
+    display: flex;
+    gap: 0.5rem;
+    color: #333;
+    line-height: 1.5;
+}
+
+.comment-icon {
+    color: #7f8c8d;
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+}
+
+.review-comment p {
+    margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .ready-offer-reviews {
+        padding: 1rem;
+    }
+    
+    .review-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .review-rating {
+        margin-top: 0.3rem;
+    }
+}

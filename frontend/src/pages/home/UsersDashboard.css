@@ -1,0 +1,224 @@
+/* UsersDashboard.css */
+
+/* Variables et styles de base (identique aux autres pages) */
+:root {
+    --primary-color: #4a6fa5;
+    --secondary-color: #166088;
+    --accent-color: #4fc3f7;
+    --success-color: #4caf50;
+    --warning-color: #ff9800;
+    --danger-color: #f44336;
+    --light-color: #f8f9fa;
+    --dark-color: #343a40;
+    --sidebar-width: 250px;
+    --transition-speed: 0.3s;
+  }
+  
+  /* Structure principale */
+  .admin-dashboard {
+    min-height: 100vh;
+    background-color: #f5f5f5;
+  }
+  
+  .dashboard-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+  
+  .main-content {
+    margin-top: 60px;
+    padding: 2rem;
+    transition: transform var(--transition-speed) ease;
+  }
+  
+  .main-content.shifted {
+    transform: translateX(var(--sidebar-width));
+  }
+  
+  .dashboard-contai {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    padding: 2rem;
+  }
+  
+  /* En-tête de page */
+  .users-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+  }
+  
+  .users-header h2 {
+    color: var(--primary-color);
+    margin: 0;
+  }
+  
+  /* Tableau des utilisateurs */
+  .users-table-container {
+    overflow-x: auto;
+  }
+  
+  .users-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  
+  .users-table th,
+  .users-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .users-table th {
+    background-color: var(--light-color);
+    color: var(--dark-color);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+  }
+  
+  .users-table tr:hover {
+    background-color: rgba(0, 0, 0, 0.02);
+  }
+  
+  /* Badges */
+  .role-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: capitalize;
+  }
+  
+  .role-badge.admin {
+    background-color: rgba(74, 111, 165, 0.1);
+    color: var(--primary-color);
+  }
+  
+  .role-badge.prestataire {
+    background-color: rgba(76, 175, 80, 0.1);
+    color: var(--success-color);
+  }
+  
+  .role-badge.user {
+    background-color: rgba(255, 152, 0, 0.1);
+    color: var(--warning-color);
+  }
+  
+  .status-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  
+  .status-badge.active {
+    background-color: rgba(76, 175, 80, 0.1);
+    color: var(--success-color);
+  }
+  
+  .status-badge.suspended {
+    background-color: rgba(244, 67, 54, 0.1);
+    color: var(--danger-color);
+  }
+  
+  /* Boutons d'action */
+  .actions {
+    min-width: 250px;
+  }
+  
+  .action-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  
+  .action-buttons button {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  
+  .btn-delete {
+    background-color: var(--danger-color);
+    color: white;
+  }
+  
+  .btn-delete:hover {
+    background-color: #d32f2f;
+  }
+  
+  .btn-suspend {
+    background-color: var(--warning-color);
+    color: white;
+  }
+  
+  .btn-suspend:hover {
+    background-color: #e68a00;
+  }
+  
+  .btn-reactivate {
+    background-color: var(--success-color);
+    color: white;
+  }
+  
+  .btn-reactivate:hover {
+    background-color: #3d8b40;
+  }
+  
+  .btn-assign {
+    background-color: var(--accent-color);
+    color: white;
+  }
+  
+  .btn-assign:hover {
+    background-color: #3da8d8;
+  }
+  
+  .btn-remove {
+    background-color: #9e9e9e;
+    color: white;
+  }
+  
+  .btn-remove:hover {
+    background-color: #7e7e7e;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .action-buttons {
+      flex-direction: column;
+      gap: 4px;
+    }
+    
+    .action-buttons button {
+      width: 100%;
+    }
+  }
+  
+  @media (min-width: 992px) {
+    .main-content {
+      margin-left: var(--sidebar-width);
+      transform: translateX(0) !important;
+    }
+  }

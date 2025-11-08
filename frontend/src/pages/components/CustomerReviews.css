@@ -1,0 +1,231 @@
+/* CustomerReviews.css */
+
+/* Section Avis Clients */
+.customer-reviews-section {
+    padding: 4rem 2rem;
+    background-color: #ebeae5; /* Couleur de fond */
+    text-align: center;
+    color: #333; /* Couleur du texte */
+  }
+  
+  /* Titre et description */
+  .reviews-intro {
+    margin-bottom: 2rem;
+  }
+  
+  .reviews-title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 1rem;
+  }
+  
+  .reviews-subtitle {
+    font-size: 1.25rem;
+    color: #666;
+  }
+  
+  /* Conteneur des avis */
+  .reviews-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+  }
+  
+  /* Carte d'avis */
+  .review-card {
+    background-color: white; /* Fond blanc */
+    border-radius: 10px;
+    padding: 2rem;
+    width: 300px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: left;
+    opacity: 0; /* Initialement invisible */
+    animation: fadeIn 0.5s ease forwards;
+  }
+  
+  /* Animation pour l'apparition des avis */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .review-rating {
+    font-size: 1.5rem;
+    color: #ffd700; /* Couleur des étoiles */
+    margin-bottom: 1rem;
+  }
+  
+  .review-text {
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 1rem;
+  }
+  
+  .review-author {
+    font-size: 0.9rem;
+    color: #666;
+  }
+  
+  .author-name {
+    font-weight: bold;
+  }
+  
+  .author-role,
+  .author-company {
+    display: block;
+    margin-top: 0.25rem;
+  }
+  
+  /* Boutons de défilement */
+  .scroll-button {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 1rem;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.5rem;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+  }
+  
+  .scroll-button.left {
+    left: 1rem;
+  }
+  
+  .scroll-button.right {
+    right: 1rem;
+  }
+  
+  .scroll-button:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+  }
+
+  /* CustomerReviews.css */
+
+/* Section "Delivering extraordinary results" */
+.results-section {
+    padding: 4rem 2rem;
+    background-color: #ebeae5; /* Couleur de fond */
+    text-align: center;
+  }
+  
+  .results-title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 2rem;
+  }
+  
+  .results-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    max-width: 2000px;
+    margin: 0 auto;
+  }
+  
+  /* Styles pour les cartes */
+.result-card {
+    position: relative; /* Pour positionner le texte par rapport à la carte */
+    border-radius: 10px;
+    width: 400px; /* Largeur de la carte */
+    height: 500px; /* Hauteur de la carte */
+    overflow: hidden; /* Pour s'assurer que l'image ne dépasse pas */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Styles pour les images */
+  .result-image {
+    width: 100%; /* L'image prend toute la largeur */
+    height: 100%; /* L'image prend toute la hauteur */
+    object-fit: cover; /* Pour s'assurer que l'image conserve ses proportions */
+  }
+  
+  /* Styles pour le contenu superposé */
+  .result-content {
+    position: absolute; /* Position absolue par rapport à la carte */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.5); /* Fond semi-transparent pour améliorer la lisibilité */
+    color: white; /* Couleur du texte */
+    padding: 1rem;
+    text-align: center;
+  }
+  
+  /* Styles pour le texte */
+  .result-rating,
+  .result-number,
+  .result-subtext {
+    margin-bottom: 0.5rem; /* Espace entre les éléments de texte */
+  }
+  
+  .result-rating {
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+  
+  .result-subtext {
+    font-size: 0.9rem;
+  }
+
+/* Styles pour le compteur animé */
+.result-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 0.5rem;
+  }
+  
+  .number-digit {
+    display: inline-block;
+    font-size: 2rem;
+    font-weight: bold;
+    opacity: 0; /* Initialement invisible */
+    transform: translateY(-100%); /* Départ en haut */
+    animation: dropIn 0.5s ease forwards;
+  }
+  
+  /* Animation pour faire tomber les chiffres */
+  @keyframes dropIn {
+    from {
+      opacity: 0;
+      transform: translateY(-100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Délai d'animation pour chaque chiffre */
+  .number-digit:nth-child(1) { animation-delay: 0.1s; }
+  .number-digit:nth-child(2) { animation-delay: 0.2s; }
+  .number-digit:nth-child(3) { animation-delay: 0.3s; }
+  .number-digit:nth-child(4) { animation-delay: 0.4s; }
+  .number-digit:nth-child(5) { animation-delay: 0.5s; }
+  .number-digit:nth-child(6) { animation-delay: 0.6s; }
+  .number-digit:nth-child(7) { animation-delay: 0.7s; }
+  .number-digit:nth-child(8) { animation-delay: 0.8s; }
+
+

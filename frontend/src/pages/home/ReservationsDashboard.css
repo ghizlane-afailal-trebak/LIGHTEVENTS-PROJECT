@@ -1,0 +1,239 @@
+/* ReservationsDashboard.css */
+
+:root {
+    --primary-color: #4a6fa5;
+    --secondary-color: #166088;
+    --accent-color: #4fc3f7;
+    --success-color: #4caf50;
+    --warning-color: #ff9800;
+    --danger-color: #f44336;
+    --light-color: #f8f9fa;
+    --dark-color: #343a40;
+    --sidebar-width: 250px;
+    --transition-speed: 0.3s;
+  }
+  
+  /* Base Structure (same as other dashboard pages) */
+  .admin-dashboard {
+    min-height: 100vh;
+    background-color: #f5f5f5;
+  }
+  
+  .dashboard-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+  
+  .main-content {
+    margin-top: 60px;
+    padding: 2rem;
+    transition: transform var(--transition-speed) ease;
+  }
+  
+  .main-content.shifted {
+    transform: translateX(var(--sidebar-width));
+  }
+  
+  .dashboard-conta {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    padding: 2rem;
+  }
+  
+  /* Page Header */
+  .reservations-header {
+    margin-bottom: 2rem;
+  }
+  
+  .reservations-header h2 {
+    color: var(--primary-color);
+    margin: 0;
+  }
+  
+  /* Filters */
+  .filters-container {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  
+  .filter-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 180px;
+  }
+  
+  .filter-group label {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--dark-color);
+  }
+  
+  .filter-group input,
+  .filter-group select {
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 0.9rem;
+  }
+  
+  /* Table Styles */
+  .reservations-table-container {
+    overflow-x: auto;
+  }
+  
+  .reservations-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  
+  .reservations-table th,
+  .reservations-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .reservations-table th {
+    background-color: var(--light-color);
+    color: var(--dark-color);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+  }
+  
+  .reservations-table tr:hover {
+    background-color: rgba(0, 0, 0, 0.02);
+  }
+  
+  /* Status Badges */
+  .status-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: capitalize;
+  }
+  
+  .status-badge.pending {
+    background-color: rgba(255, 152, 0, 0.1);
+    color: var(--warning-color);
+  }
+  
+  .status-badge.confirmed {
+    background-color: rgba(76, 175, 80, 0.1);
+    color: var(--success-color);
+  }
+  
+  .status-badge.canceled {
+    background-color: rgba(244, 67, 54, 0.1);
+    color: var(--danger-color);
+  }
+  
+  .status-badge.completed {
+    background-color: rgba(79, 195, 247, 0.1);
+    color: var(--accent-color);
+  }
+  
+  /* Action Buttons */
+  .actions {
+    min-width: 200px;
+  }
+  
+  .action-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  
+  .action-buttons button {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  
+  .btn-confirm {
+    background-color: var(--success-color);
+    color: white;
+  }
+  
+  .btn-confirm:hover {
+    background-color: #3d8b40;
+  }
+  
+  .btn-cancel {
+    background-color: var(--danger-color);
+    color: white;
+  }
+  
+  .btn-cancel:hover {
+    background-color: #d32f2f;
+  }
+  
+  .btn-complete {
+    background-color: var(--accent-color);
+    color: white;
+  }
+  
+  .btn-complete:hover {
+    background-color: #3da8d8;
+  }
+  
+  /* No Results */
+  .no-results {
+    text-align: center;
+    color: #666;
+    padding: 1rem;
+  }
+  
+  /* Utility Classes */
+  .capitalize {
+    text-transform: capitalize;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .filters-container {
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .filter-group {
+      min-width: 100%;
+    }
+    
+    .action-buttons {
+      flex-direction: column;
+      gap: 4px;
+    }
+    
+    .action-buttons button {
+      width: 100%;
+    }
+  }
+  
+  @media (min-width: 992px) {
+    .main-content {
+      margin-left: var(--sidebar-width);
+      transform: translateX(0) !important;
+    }
+  }

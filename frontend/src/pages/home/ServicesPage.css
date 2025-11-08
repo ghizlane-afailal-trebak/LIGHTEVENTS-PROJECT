@@ -1,0 +1,180 @@
+/* ServicesPage.css */
+
+/* Conteneur principal */
+.spg-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  position: relative;
+}
+
+/* Section d'introduction */
+.spg-intro {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.spg-title {
+  font-size: 2.5rem;
+  color: #2c3e50;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.spg-subtitle {
+  font-size: 1.2rem;
+  color: #7f8c8d;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Conteneur des services avec défilement */
+.spg-services-wrapper {
+  position: relative;
+  margin: 0 -2rem;
+}
+
+.spg-services-container {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 2rem 0;
+  scrollbar-width: none; /* Pour Firefox */
+  -ms-overflow-style: none; /* Pour IE */
+}
+
+.spg-services-container::-webkit-scrollbar {
+  display: none; /* Pour Chrome/Safari */
+}
+
+.spg-services-grid {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0 2rem;
+}
+
+/* Cartes de service */
+.spg-service-card {
+  position: relative;
+  min-width: 300px;
+  height: 400px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.spg-service-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 0.5s ease;
+}
+
+.spg-service-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+  padding: 2rem 1.5rem;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+.spg-service-name {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+  transform: translateY(20px);
+  transition: transform 0.4s ease 0.1s;
+}
+
+/* Animation au survol */
+.spg-service-card:hover {
+  transform: translateY(-10px);
+}
+
+.spg-service-card:hover .spg-service-overlay {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.spg-service-card:hover .spg-service-name {
+  transform: translateY(0);
+}
+
+.spg-service-card:hover .spg-service-video {
+  transform: scale(1.05);
+}
+
+/* Boutons de navigation */
+.spg-nav-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  z-index: 10;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.spg-nav-button:hover {
+  background: #2c3236;
+  color: white;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.spg-prev-button {
+  left: 0;
+}
+
+.spg-next-button {
+  right: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .spg-container {
+    padding: 3rem 1rem;
+  }
+  
+  .spg-title {
+    font-size: 2rem;
+  }
+  
+  .spg-service-card {
+    min-width: 250px;
+    height: 350px;
+  }
+  
+  .spg-nav-button {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .spg-title {
+    font-size: 1.8rem;
+  }
+  
+  .spg-subtitle {
+    font-size: 1rem;
+  }
+  
+  .spg-service-card {
+    min-width: 220px;
+    height: 300px;
+  }
+}

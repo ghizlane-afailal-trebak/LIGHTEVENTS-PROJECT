@@ -1,0 +1,704 @@
+
+
+/* Barre de Navigation */
+.navbar {
+  position: fixed;
+  top: 10px; /* Décalage du haut */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%; /* Prend presque toute la largeur */
+  max-width: 1200px; /* Largeur max */
+  padding: 0,5% 2rem;
+  z-index: 1000;
+  border-radius: 50px; /* Arrondi des bords */
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  backdrop-filter: blur(100px); /* Effet de flou */
+}
+
+
+.navbar.transparent {
+  background-color: transparent;
+}
+
+.navbar.solid {
+  background-color: transparent;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+}
+
+/* Logo */
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.navbar.transparent .logo {
+  color: white;
+}
+
+/* Liens de Navigation */
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-link {
+  color: #333;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+.navbar.transparent .nav-link {
+  color: white;
+}
+
+.nav-link:hover {
+  color: #a16c1d; /* Couleur au survol */
+}
+
+/* Actions */
+.nav-actions {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.nav-action {
+  color: #333;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+.navbar.transparent .nav-action {
+  color: white;
+}
+
+.nav-action:hover {
+  color: #492112; /* Couleur au survol */
+}
+
+.nav-action.primary {
+  background-color: #3e2c10;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.nav-action.primary:hover {
+  background-color: #331d0d; /* Couleur au survol */
+}
+
+
+
+/* Styles pour le menu déroulant */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 5%;
+  background-color: #eae9e1;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  width: 1000px; /* Ajuste la largeur selon tes besoins */
+  z-index: 1000; /* Assure que le menu est au-dessus des autres éléments */
+  gap: 80px;
+  border-radius: 8px; /* Coins arrondis */
+}
+
+.dropdown:hover .dropdown-content {
+  display: flex;
+  animation: fadeIn 0,9s ease-in-out; /* Animation pour le contenu */
+}
+
+/* Animation pour le contenu du menu déroulant */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animation pour les options du formulaire */
+.event-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  opacity: 0; /* Initialement invisible */
+  transform: translateX(-20px); /* Décalage initial */
+  animation: slideIn 1s ease-in-out forwards; /* Animation */
+}
+
+/* Délai pour chaque option */
+.event-option:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.event-option:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.event-option:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.event-option:nth-child(4) {
+  animation-delay: 0.4s;
+}
+.event-option:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+/* Animation pour faire glisser les options */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Titre et ligne horizontale */
+.event-types-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  text-align: left; /* Alignement à gauche */
+}
+
+.event-types-line {
+  border: 0;
+  height: 1px;
+  background: #ccc;
+  margin-bottom: 20px;
+}
+
+/* Section du formulaire */
+.event-form-section {
+  background-color: #eae9e1;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 9px 15px rgba(0, 0, 0, 0.2);
+  width: 400px; /* Ajuste la largeur selon tes besoins */
+}
+
+/* Titre et ligne horizontale */
+.event-types-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  text-align: center; /* Centrer le titre */
+}
+
+.event-types-line {
+  border: 0;
+  height: 1px;
+  background: #ccc;
+  margin-bottom: 20px;
+}
+
+/* Styles pour les options du formulaire */
+.event-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.logo-frame {
+  width: 40px;
+  height: 40px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px;
+}
+
+.logo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.event-option:hover {
+  background-color: #f5f5f5;
+}
+
+
+/* Section vidéo à droite */
+.event-video-section {
+  width: 100%; /* Prend toute la largeur disponible */
+  display: flex;
+  flex-direction: column; /* Alignement vertical */
+  align-items: center; /* Centrer horizontalement */
+  gap: 10px; /* Espace entre les éléments */
+}
+
+/* Conteneur pour la vidéo et le bouton */
+.video-button-container {
+  display: flex;
+  flex-direction: row; /* Alignement horizontal */
+  align-items: center; /* Centrer verticalement */
+  gap: 10px; /* Espace entre la vidéo et le bouton */
+  width: 100%; /* Prend toute la largeur disponible */
+}
+
+/* Conteneur de la vidéo */
+.video-wrapper {
+  position: relative; /* Pour positionner le bouton et l'overlay */
+  flex: 1; /* Prend l'espace disponible */
+  max-width: 100%; /* Limite la largeur de la vidéo */
+ 
+}
+
+/* Vidéo */
+.event-video {
+  width: 100%; /* Prend toute la largeur du conteneur */
+  border-radius: 8px; /* Coins arrondis */
+  display: block; /* Éviter l'espace en dessous de la vidéo */
+}
+
+/* Overlay sombre au survol */
+.video-wrapper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5); /* Couleur sombre avec 50% d'opacité */
+  border-radius: 8px; /* Coins arrondis */
+  opacity: 0; /* Masqué par défaut */
+  transition: opacity 0.3s ease; /* Transition fluide */
+}
+
+/* Bouton */
+.event-video-button {
+  background-color: #e68f608f;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 5px;
+  text-decoration: none;
+  text-align: center;
+  white-space: nowrap; /* Empêche le texte de se diviser en plusieurs lignes */
+  position: absolute; /* Position absolue pour centrer le bouton */
+  top: 50%; /* Centrer verticalement */
+  left: 50%; /* Centrer horizontalement */
+  transform: translate(-50%, -50%); /* Ajuster le centrage */
+  opacity: 0; /* Masqué par défaut */
+  transition: opacity 0.3s ease; /* Transition fluide */
+  z-index: 1; /* Placer le bouton au-dessus de l'overlay */
+}
+
+/* Effet de survol */
+.video-wrapper:hover::after {
+  opacity: 1; /* Afficher l'overlay */
+}
+
+.video-wrapper:hover .event-video-button {
+  opacity: 1; /* Afficher le bouton */
+}
+
+/* Texte descriptif */
+.event-video-text {
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center; /* Centrer le texte */
+  margin-bottom: 10px; /* Espace entre le texte et la vidéo */
+}
+
+.event-video-button:hover {
+  background-color: #44190c;
+}
+
+
+/* Texte descriptif */
+.event-video-text {
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center; /* Centrer le texte */
+  margin-bottom: 10px; /* Espace entre le texte et la vidéo */
+}
+
+
+/* Section Vidéo */
+.video-section {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.video-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+.video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 0;
+}
+
+.video-content {
+  position: relative;
+  z-index: 1;
+  text-align: left;
+  color: white;
+  font-size: 2rem;
+  font-weight: bold;
+  padding-left: 50px; /* Décalage léger vers la droite */
+}
+
+/* Animation pour l'effet machine à écrire */
+.video-title {
+  font-size: 3rem;
+  margin-bottom: 1rem; /* Espace entre le titre et le sous-titre */
+  white-space: nowrap; /* Empêche le texte de passer à la ligne */
+  overflow: hidden; /* Cache le texte qui dépasse */
+  border-right: 2px solid white; /* Curseur clignotant */
+  width: 0; /* Démarre avec une largeur de 0 */
+  animation: typing 4s steps(30, end) infinite, blink 0.7s infinite;
+}
+
+
+/* Animation pour le texte */
+@keyframes typing {
+  from {
+      width: 0;
+  }
+  to {
+      width: 100%; /* Ajuste selon la longueur du texte */
+  }
+}
+
+/* Animation pour le curseur clignotant */
+@keyframes blink {
+  50% {
+      border-color: transparent;
+  }
+}
+
+
+/* Section Événements Récents */
+.recent-events-section {
+  padding: 4rem 2rem;
+  background-color: #fff;
+  text-align: center;
+}
+
+/* Titre et description */
+.recent-events-intro {
+  margin-bottom: 3rem;
+}
+
+.recent-events-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.recent-events-subtitle {
+  font-size: 1.25rem;
+  color: #666;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Liste des événements */
+.recent-events-list {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Événement individuel */
+.event-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4rem;
+}
+
+.event-item.reverse {
+  flex-direction: row-reverse;
+}
+
+/* Conteneur de l'image */
+.event-image-container {
+  flex: 1;
+  margin: 0 2rem;
+}
+
+.event-image {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Texte de l'événement */
+.event-text {
+  flex: 1;
+  text-align: left;
+  padding: 0 2rem;
+}
+
+.event-name {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.event-description {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+.event-date,
+.event-location {
+  font-size: 0.9rem;
+  color: #888;
+  margin-bottom: 0.5rem;
+}
+
+
+/* Section Avis Clients */
+.customer-reviews-section {
+  padding: 4rem 2rem;
+  background-color: #ffffff; /* Couleur de fond */
+  text-align: center;
+}
+
+/* Titre et description */
+.reviews-intro {
+  margin-bottom: 2rem;
+}
+
+.reviews-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.reviews-subtitle {
+  font-size: 1.25rem;
+  color: #666;
+}
+
+/* Conteneur des avis */
+.reviews-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Carte d'avis */
+.review-card {
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  padding: 2rem;
+  width: 300px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: left;
+}
+
+.review-rating {
+  font-size: 1.5rem;
+  color: #ffd700; /* Couleur des étoiles */
+  margin-bottom: 1rem;
+}
+
+.review-text {
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.review-author {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.author-name {
+  font-weight: bold;
+}
+
+.author-role,
+.author-company {
+  display: block;
+  margin-top: 0.25rem;
+}
+
+/* Bouton pour voir tous les avis */
+.view-all-reviews-button {
+  background-color: #333;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-top: 2rem;
+}
+
+.view-all-reviews-button:hover {
+  background-color: #555;
+}
+
+
+
+
+
+
+/* Styles pour le menu déroulant */
+.dropdo {
+  position: relative;
+}
+
+.dropdo-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 50%;
+  background-color: #eae9e1;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+  width: 800px; /* Ajuste la largeur selon tes besoins */
+  z-index: 1000; /* Assure que le menu est au-dessus des autres éléments */
+  border-radius: 8px; /* Coins arrondis */
+  gap: 80px;
+}
+
+
+
+.dropdo:hover .dropdo-content {
+  display: block;
+}
+
+/* Titre et sous-titre centrés */
+.services-header {
+  text-align: center; /* Centrer le texte */
+  margin-bottom: 20px; /* Espace en dessous */
+}
+
+.services-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.services-subtitle {
+  font-size: 14px;
+  color: #666;
+}
+
+/* Liste des services en cercles */
+.services-circle-list {
+  display: flex;
+  justify-content: space-around; /* Espacement égal entre les cercles */
+  flex-wrap: wrap; /* Permettre le retour à la ligne si nécessaire */
+  gap: 20px; /* Espace entre les cercles */
+}
+
+.service-circle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px; /* Espace entre l'image et le texte */
+}
+
+.service-circle-image {
+  width: 100px; /* Taille du cercle */
+  height: 100px;
+  border-radius: 50%; /* Forme circulaire */
+  object-fit: cover; /* Ajuster l'image dans le cercle */
+  border: 2px solid #ccc; /* Bordure du cercle */
+  transition: transform 0.3s ease; /* Animation au survol */
+}
+
+.service-circle-text {
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Bouton "Voir tous les services" sous forme de cercle */
+.services-circle-button {
+  display: flex;
+  justify-content: center; /* Centrer horizontalement */
+  margin-top: 20px; /* Espace au-dessus du bouton */
+}
+
+
+
+.service-circle-link {
+  position: relative;
+  display: block;
+  width: 100px; /* Taille du cercle */
+  height: 100px;
+  border-radius: 50%; /* Forme circulaire */
+  overflow: hidden; /* Masquer le débordement */
+}
+
+.service-circle-hover-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 40px;
+  font-weight: bold;
+  color: #fff;
+  opacity: 0; /* Masqué par défaut */
+  transition: opacity 0.3s ease; /* Animation au survol */
+  text-align: center;
+}
+
+.service-circle-link:hover .service-circle-image {
+  transform: scale(1.1); /* Zoom sur l'image au survol */
+}
+
+.service-circle-link:hover .service-circle-hover-text {
+  opacity: 2; /* Afficher le texte au survol */
+}
+
+
+
+

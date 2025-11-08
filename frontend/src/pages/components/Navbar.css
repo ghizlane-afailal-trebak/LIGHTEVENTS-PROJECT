@@ -1,0 +1,619 @@
+
+/* Barre de Navigation */
+.navbar {
+    position: fixed;
+    top: 10px; /* Décalage du haut */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%; /* Prend presque toute la largeur */
+    max-width: 1200px; /* Largeur max */
+    padding: 0,5% 2rem;
+    z-index: 1000;
+    border-radius: 50px; /* Arrondi des bords */
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    backdrop-filter: blur(100px); /* Effet de flou */
+  }
+  
+  .navbar.transparent {
+    background-color: transparent;
+  }
+  
+  .navbar.solid {
+    background-color: transparent;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+  }
+  
+  /* Logo */
+  .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  .navbar.transparent .logo {
+    color: white;
+  }
+  
+  /* Liens de Navigation */
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+  }
+  
+  .nav-link {
+    color: #333;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+  }
+  
+  .navbar.transparent .nav-link {
+    color: white;
+  }
+  
+  .nav-link:hover {
+    color: #a16c1d; /* Couleur au survol */
+  }
+  
+  /* Actions */
+  .nav-actions {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  
+  .nav-action {
+    color: #333;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+  }
+  
+  .navbar.transparent .nav-action {
+    color: white;
+  }
+  
+  .nav-action:hover {
+    color: #492112; /* Couleur au survol */
+  }
+  
+  .nav-action.primary {
+    background-color: #3e2c10;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+  }
+  
+  .nav-action.primary:hover {
+    background-color: #331d0d; /* Couleur au survol */
+  }
+  
+  
+  
+  /* Styles pour le menu déroulant */
+  .dropdown {
+    position: relative;
+  }
+  
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 5%;
+    background-color: #eae9e1;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    width: 1000px; /* Ajuste la largeur selon tes besoins */
+    z-index: 1000; /* Assure que le menu est au-dessus des autres éléments */
+    gap: 80px;
+    border-radius: 8px; /* Coins arrondis */
+  }
+  
+  .dropdown:hover .dropdown-content {
+    display: flex;
+    animation: fadeIn 0,9s ease-in-out; /* Animation pour le contenu */
+  }
+  
+  /* Animation pour le contenu du menu déroulant */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Animation pour les options du formulaire */
+  .event-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    opacity: 0; /* Initialement invisible */
+    transform: translateX(-20px); /* Décalage initial */
+    animation: slideIn 1s ease-in-out forwards; /* Animation */
+  }
+  .event-option {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #333;
+   
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin: 5px 0;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
+  /* Délai pour chaque option */
+  .event-option:nth-child(1) {
+    animation-delay: 0.1s;
+  }
+  .event-option:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  .event-option:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+  .event-option:nth-child(4) {
+    animation-delay: 0.4s;
+  }
+  .event-option:nth-child(5) {
+    animation-delay: 0.5s;
+  }
+  
+  /* Animation pour faire glisser les options */
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  /* Titre et ligne horizontale */
+  .event-types-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-align: left; /* Alignement à gauche */
+  }
+
+  .event-types-line {
+    border: 0;
+    height: 1px;
+    background: #ccc;
+    margin-bottom: 20px;
+  }
+  
+  /* Section du formulaire */
+  .event-form-section {
+    background-color: #eae9e1;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 9px 15px rgba(0, 0, 0, 0.2);
+    width: 400px; /* Ajuste la largeur selon tes besoins */
+  }
+  
+  /* Titre et ligne horizontale */
+  .event-types-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-align: center; /* Centrer le titre */
+  }
+  
+  .event-types-line {
+    border: 0;
+    height: 1px;
+    background: #ccc;
+    margin-bottom: 20px;
+  }
+  
+  /* Styles pour les options du formulaire */
+  .event-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .logo-frame {
+    width: 40px;
+    height: 40px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1px;
+  }
+  
+  .logo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  
+  .event-option:hover {
+    background-color: #f5f5f5;
+  }
+  
+  
+  /* Section vidéo à droite */
+  .event-video-section {
+    width: 100%; /* Prend toute la largeur disponible */
+    display: flex;
+    flex-direction: column; /* Alignement vertical */
+    align-items: center; /* Centrer horizontalement */
+    gap: 10px; /* Espace entre les éléments */
+  }
+  
+  /* Conteneur pour la vidéo et le bouton */
+  .video-button-container {
+    display: flex;
+    flex-direction: row; /* Alignement horizontal */
+    align-items: center; /* Centrer verticalement */
+    gap: 10px; /* Espace entre la vidéo et le bouton */
+    width: 100%; /* Prend toute la largeur disponible */
+  }
+  
+  /* Conteneur de la vidéo */
+  .video-wrapper {
+    position: relative; /* Pour positionner le bouton et l'overlay */
+    flex: 1; /* Prend l'espace disponible */
+    max-width: 100%; /* Limite la largeur de la vidéo */
+   
+  }
+  
+  /* Vidéo */
+  .event-video {
+    width: 100%; /* Prend toute la largeur du conteneur */
+    border-radius: 8px; /* Coins arrondis */
+    display: block; /* Éviter l'espace en dessous de la vidéo */
+  }
+  
+  /* Overlay sombre au survol */
+  .video-wrapper::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5); /* Couleur sombre avec 50% d'opacité */
+    border-radius: 8px; /* Coins arrondis */
+    opacity: 0; /* Masqué par défaut */
+    transition: opacity 0.3s ease; /* Transition fluide */
+  }
+  
+  /* Bouton */
+  .event-video-button {
+    background-color: #e68f608f;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    text-align: center;
+    white-space: nowrap; /* Empêche le texte de se diviser en plusieurs lignes */
+    position: absolute; /* Position absolue pour centrer le bouton */
+    top: 50%; /* Centrer verticalement */
+    left: 50%; /* Centrer horizontalement */
+    transform: translate(-50%, -50%); /* Ajuster le centrage */
+    opacity: 0; /* Masqué par défaut */
+    transition: opacity 0.3s ease; /* Transition fluide */
+    z-index: 1; /* Placer le bouton au-dessus de l'overlay */
+  }
+  
+  /* Effet de survol */
+  .video-wrapper:hover::after {
+    opacity: 1; /* Afficher l'overlay */
+  }
+  
+  .video-wrapper:hover .event-video-button {
+    opacity: 1; /* Afficher le bouton */
+  }
+  
+  /* Texte descriptif */
+  .event-video-text {
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center; /* Centrer le texte */
+    margin-bottom: 10px; /* Espace entre le texte et la vidéo */
+  }
+  
+  .event-video-button:hover {
+    background-color: #44190c;
+  }
+  
+  
+  /* Texte descriptif */
+  .event-video-text {
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center; /* Centrer le texte */
+    margin-bottom: 10px; /* Espace entre le texte et la vidéo */
+  }
+
+  
+  
+
+/* Styles pour le menu déroulant */
+.dropdo {
+    position: relative;
+  }
+  
+  .dropdo-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 50%;
+    background-color: #eae9e1;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    width: 800px; /* Ajuste la largeur selon tes besoins */
+    z-index: 1000; /* Assure que le menu est au-dessus des autres éléments */
+    border-radius: 8px; /* Coins arrondis */
+    gap: 80px;
+  }
+  
+  
+  
+  .dropdo:hover .dropdo-content {
+    display: block;
+  }
+  
+  /* Titre et sous-titre centrés */
+  .services-header {
+    text-align: center; /* Centrer le texte */
+    margin-bottom: 20px; /* Espace en dessous */
+  }
+  
+  .services-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  
+  .services-subtitle {
+    font-size: 14px;
+    color: #666;
+  }
+  
+  /* Liste des services en cercles */
+  .services-circle-list {
+    display: flex;
+    justify-content: space-around; /* Espacement égal entre les cercles */
+    flex-wrap: wrap; /* Permettre le retour à la ligne si nécessaire */
+    gap: 20px; /* Espace entre les cercles */
+  }
+  
+  .service-circle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px; /* Espace entre l'image et le texte */
+  }
+  
+  .service-circle-image {
+    width: 100px; /* Taille du cercle */
+    height: 100px;
+    border-radius: 50%; /* Forme circulaire */
+    object-fit: cover; /* Ajuster l'image dans le cercle */
+    border: 2px solid #ccc; /* Bordure du cercle */
+    transition: transform 0.3s ease; /* Animation au survol */
+  }
+  
+  .service-circle-text {
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+  }
+  
+  /* Bouton "Voir tous les services" sous forme de cercle */
+  .services-circle-button {
+    display: flex;
+    justify-content: center; /* Centrer horizontalement */
+    margin-top: 20px; /* Espace au-dessus du bouton */
+  }
+  
+  
+  
+  .service-circle-link {
+    position: relative;
+    display: block;
+    width: 100px; /* Taille du cercle */
+    height: 100px;
+    border-radius: 50%; /* Forme circulaire */
+    overflow: hidden; /* Masquer le débordement */
+  }
+  
+  .service-circle-hover-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 30px;
+    font-weight: bold;
+    color: #770a51;
+    opacity: 0; /* Masqué par défaut */
+    transition: opacity 0.3s ease; /* Animation au survol */
+    text-align: center;
+  }
+  
+  .service-circle-link:hover .service-circle-image {
+    transform: scale(1.1); /* Zoom sur l'image au survol */
+  }
+  
+  .service-circle-link:hover .service-circle-hover-text {
+    opacity: 2; /* Afficher le texte au survol */
+  }
+  
+
+ /* Styles existants... */
+
+/* Conteneur du dropdown */
+.dropdown-container {
+  position: relative;
+  display: inline-block;
+}
+/* Conteneur du dropdown About Us */
+.about-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 650px;
+  height: 400px;
+  background: #eae9e1;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  padding: 2rem;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden; /* Double sécurité */
+  border-radius: 8px; /* Important pour le masquage */
+}
+
+/* Texte descriptif centré */
+.dropdown-description {
+  margin-bottom: 2rem;
+}
+
+.dropdown-description p {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-style: italic;
+  font-weight: 500;
+  background: linear-gradient(to right, #2c3e50, #f26a2e, #2c3e50);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shine 3s linear infinite;
+  line-height: 1.3;
+  margin: 0.5rem 0;
+}
+
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
+/* Bouton parfaitement centré */
+.dropdown-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #c28b74b1 0%, #a0725eb1 100%);
+  color: white;
+  padding: 0.8rem 2rem;
+  border-radius: 12px;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  min-width: 180px;
+  margin-top: 1rem;
+  
+}
+.dropdown-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #381709db 0%, #5a2a1adb 100%);
+  z-index: -1;
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.6s cubic-bezier(0.785, 0.135, 0.15, 0.86), 
+              opacity 0.3s ease;
+              
+}
+
+.dropdown-button:hover {
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 
+    0 7px 14px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.dropdown-button:hover::before {
+  opacity: 1;
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.dropdown-button:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* Effet de lumière au survol */
+.dropdown-button::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 40px;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(30deg);
+  transition: all 0.6s ease;
+  z-index: 1; /* S'assure que l'effet reste derrière le texte */
+}
+
+.dropdown-button:hover::after {
+  left: 120%;
+  transition: all 0.7s ease; /* Animation plus fluide */
+}
+
+/* Animation du texte */
+.dropdown-button span {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+.dropdown-button:hover span {
+  transform: translateX(3px);
+}
+
+
+/* Animation icône flèche */
+.dropdown-button .icon {
+  margin-left: 8px;
+  transition: transform 0.3s ease;
+}
+
+.dropdown-button:hover .icon {
+  transform: translateX(4px);
+}
+
+/* Style du bouton nav-link */
+.nav-link {
+  background: none;
+  border: none;
+  cursor: pointer;
+  /* Vos styles existants pour nav-link */
+}
